@@ -318,6 +318,7 @@ export default function MapScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#F5F5F5',
   },
   loadingContainer: {
     flex: 1,
@@ -330,24 +331,101 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#666',
   },
-  map: {
+  header: {
+    backgroundColor: '#fff',
+    paddingTop: 60,
+    paddingBottom: 16,
+    paddingHorizontal: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E5EA',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  headerTitle: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  refreshButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#F0F0F0',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  list: {
+    padding: 16,
+  },
+  lotCard: {
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 16,
+  },
+  lotHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  lotInfo: {
     flex: 1,
   },
-  markerContainer: {
-    backgroundColor: '#fff',
-    padding: 8,
-    borderRadius: 20,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
-  },
-  markerText: {
-    fontSize: 12,
+  lotName: {
+    fontSize: 18,
     fontWeight: 'bold',
-    marginTop: 2,
+    color: '#000',
+    marginBottom: 4,
+  },
+  lotAddress: {
+    fontSize: 14,
+    color: '#666',
+    marginBottom: 4,
+  },
+  lotDistance: {
+    fontSize: 14,
+    color: '#007AFF',
+  },
+  availabilityBadge: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 16,
+    height: 32,
+    justifyContent: 'center',
+  },
+  availabilityText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  lotStats: {
+    flexDirection: 'row',
+    gap: 16,
+  },
+  lotStat: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  lotStatText: {
+    fontSize: 14,
+    color: '#666',
+    marginLeft: 4,
+  },
+  emptyContainer: {
+    alignItems: 'center',
+    marginTop: 80,
+  },
+  emptyText: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#666',
+    marginTop: 16,
+  },
+  emptySubtext: {
+    fontSize: 16,
+    color: '#999',
+    marginTop: 8,
   },
   detailsCard: {
     position: 'absolute',
