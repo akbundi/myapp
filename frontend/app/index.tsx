@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'expo-router';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
-import { useAuth } from './context/AuthContext';
+import { useAuth } from '@/app/context/AuthContext';
 
 export default function Index() {
   const router = useRouter();
