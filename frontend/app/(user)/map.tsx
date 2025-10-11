@@ -136,38 +136,62 @@ export default function MapScreen() {
 
   return (
     <View style={styles.container}>
-      <MapView
-        provider={PROVIDER_GOOGLE}
-        style={styles.map}
-        initialRegion={{
-          latitude: location.coords.latitude,
-          longitude: location.coords.longitude,
-          latitudeDelta: 0.0922,
-          longitudeDelta: 0.0421,
-        }}
-        showsUserLocation
-        showsMyLocationButton
-      >
-        {parkingLots.map((lot) => (
-          <Marker
-            key={lot.id}
-            coordinate={{
-              latitude: lot.location.lat,
-              longitude: lot.location.lng,
-            }}
-            onPress={() => setSelectedLot(lot)}
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Find Parking</Text>
+        <TouchableOpacity onPress={() => requestLocationPermission()} style={styles.refreshButton}>
+          <Ionicons name="refresh" size={24} color="#007AFF" />
+        </TouchableOpacity>
+      </View>
+
+      <FlatList
+        data={parkingLots}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <TouchableOpacity
+            style={styles.lotCard}
+            onPress={() => setSelectedLot(item)}
           >
-            <View style={styles.markerContainer}>
-              <Ionicons
-                name="car"
-                size={24}
-                color={lot.available_slots > 0 ? '#34C759' : '#FF3B30'}
-              />
-              <Text style={styles.markerText}>{lot.available_slots}</Text>
+            <View style={styles.lotHeader}>
+              <View style={styles.lotInfo}>
+                <Text style={styles.lotName}>{item.name}</Text>
+                <Text style={styles.lotAddress}>{item.location.address}</Text>
+                <Text style={styles.lotDistance}>{item.distance?.toFixed(2)} km away</Text>
+              </View>
+              <View
+                style={[
+                  styles.availabilityBadge,
+                  { backgroundColor: item.available_slots > 0 ? '#34C759' : '#FF3B30' },
+                ]}
+              >
+                <Text style={styles.availabilityText}>
+                  {item.available_slots}/{item.total_slots}
+                </Text>
+              </View>
             </View>
-          </Marker>
-        ))}
-      </MapView>
+
+            <View style={styles.lotStats}>
+              <View style={styles.lotStat}>
+                <Ionicons name="cash" size={16} color="#666" />
+                <Text style={styles.lotStatText}>₹{item.price_per_hour}/hr</Text>
+              </View>
+              {item.prediction && (
+                <View style={styles.lotStat}>
+                  <Ionicons name="analytics" size={16} color="#007AFF" />
+                  <Text style={styles.lotStatText}>{item.prediction.typical_occupancy}% typical</Text>
+                </View>
+              )}
+            </View>
+          </TouchableOpacity>
+        )}
+        ListEmptyComponent={
+          <View style={styles.emptyContainer}>
+            <Ionicons name="map-outline" size={80} color="#CCC" />
+            <Text style={styles.emptyText}>No parking lots nearby</Text>
+            <Text style={styles.emptySubtext}>Try refreshing or check back later</Text>
+          </View>
+        }
+        contentContainerStyle={styles.list}
+      />
 
       {selectedLot && (
         <View style={styles.detailsCard}>
