@@ -63,17 +63,41 @@ export default function ProfileScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Support</Text>
+          <Text style={styles.sectionTitle}>Legal & Support</Text>
           
-          <TouchableOpacity style={styles.menuItem}>
-            <Ionicons name="help-circle-outline" size={24} color="#666" />
-            <Text style={styles.menuText}>Help Center</Text>
+          <TouchableOpacity
+            style={styles.menuItem}
+            onPress={() => router.push('/(user)/info/terms')}
+          >
+            <Ionicons name="document-text-outline" size={24} color="#666" />
+            <Text style={styles.menuText}>Terms & Conditions</Text>
             <Ionicons name="chevron-forward" size={24} color="#CCC" />
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.menuItem}>
-            <Ionicons name="information-circle-outline" size={24} color="#666" />
-            <Text style={styles.menuText}>About</Text>
+          <TouchableOpacity
+            style={styles.menuItem}
+            onPress={() => router.push('/(user)/info/privacy')}
+          >
+            <Ionicons name="shield-checkmark-outline" size={24} color="#666" />
+            <Text style={styles.menuText}>Privacy Policy</Text>
+            <Ionicons name="chevron-forward" size={24} color="#CCC" />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.menuItem}
+            onPress={() => router.push('/(user)/info/refunds')}
+          >
+            <Ionicons name="refresh-outline" size={24} color="#666" />
+            <Text style={styles.menuText}>Cancellation & Refunds</Text>
+            <Ionicons name="chevron-forward" size={24} color="#CCC" />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.menuItem}
+            onPress={() => router.push('/(user)/info/contact')}
+          >
+            <Ionicons name="chatbubbles-outline" size={24} color="#666" />
+            <Text style={styles.menuText}>Contact Us</Text>
             <Ionicons name="chevron-forward" size={24} color="#CCC" />
           </TouchableOpacity>
         </View>
