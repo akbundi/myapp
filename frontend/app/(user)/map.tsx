@@ -187,9 +187,14 @@ export default function MapScreen() {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Find Parking</Text>
-        <TouchableOpacity onPress={() => requestLocationPermission()} style={styles.refreshButton}>
-          <Ionicons name="refresh" size={24} color="#007AFF" />
-        </TouchableOpacity>
+        <View style={styles.headerButtons}>
+          <TouchableOpacity onPress={() => setShowSearchModal(true)} style={styles.searchButton}>
+            <Ionicons name="search" size={24} color="#007AFF" />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => requestLocationPermission()} style={styles.refreshButton}>
+            <Ionicons name="refresh" size={24} color="#007AFF" />
+          </TouchableOpacity>
+        </View>
       </View>
 
       <FlatList
