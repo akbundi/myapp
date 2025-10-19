@@ -365,6 +365,67 @@ export default function MapScreen() {
           </View>
         </View>
       </Modal>
+
+      <Modal
+        visible={showSearchModal}
+        animationType="slide"
+        transparent
+        onRequestClose={() => setShowSearchModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Search Location</Text>
+              <TouchableOpacity onPress={() => setShowSearchModal(false)}>
+                <Ionicons name="close" size={24} color="#666" />
+              </TouchableOpacity>
+            </View>
+
+            <Text style={styles.searchDescription}>
+              Enter a city, address, or location to find parking
+            </Text>
+
+            <View style={styles.inputGroup}>
+              <Ionicons name="location" size={20} color="#666" style={{ marginRight: 12 }} />
+              <TextInput
+                style={styles.searchInput}
+                value={searchAddress}
+                onChangeText={setSearchAddress}
+                placeholder="e.g., Mumbai, Delhi, Connaught Place"
+                autoFocus
+              />
+            </View>
+
+            <TouchableOpacity
+              style={[styles.confirmButton, searching && styles.confirmButtonDisabled]}
+              onPress={handleSearchLocation}
+              disabled={searching}
+            >
+              {searching ? (
+                <ActivityIndicator color="#fff" />
+              ) : (
+                <>
+                  <Ionicons name="search" size={20} color="#fff" />
+                  <Text style={[styles.confirmButtonText, { marginLeft: 8 }]}>
+                    Search Parking
+                  </Text>
+                </>
+              )}
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.currentLocationButton}
+              onPress={() => {
+                setShowSearchModal(false);
+                requestLocationPermission();
+              }}
+            >
+              <Ionicons name="navigate" size={20} color="#007AFF" />
+              <Text style={styles.currentLocationText}>Use Current Location</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
