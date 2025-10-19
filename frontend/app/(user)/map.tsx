@@ -92,6 +92,52 @@ export default function MapScreen() {
     }
   };
 
+  const handleSearchLocation = async () => {
+    if (!searchAddress.trim()) {
+      Alert.alert('Error', 'Please enter a location');
+      return;
+    }
+
+    try {
+      setSearching(true);
+      // Geocode the address
+      const results = await Location.geocodeAsync(searchAddress);
+      
+      if (results.length === 0) {
+        Alert.alert('Not Found', 'Location not found. Please try a different address.');
+        return;
+      }
+
+      const { latitude, longitude } = results[0];
+      
+      // Update location state
+      setLocation({
+        coords: {
+          latitude,
+          longitude,
+          altitude: null,
+          accuracy: null,
+          altitudeAccuracy: null,
+          heading: null,
+          speed: null,
+        },
+        timestamp: Date.now(),
+      });
+
+      // Fetch parking for this location
+      await fetchNearbyParking(latitude, longitude);
+      
+      setShowSearchModal(false);
+      setSearchAddress('');
+      Alert.alert('Success', `Showing parking near ${searchAddress}`);
+    } catch (error: any) {
+      console.error('Error searching location:', error);
+      Alert.alert('Error', 'Failed to search location. Please try again.');
+    } finally {
+      setSearching(false);
+    }
+  };
+
   const handleBooking = async () => {
     if (!selectedLot) return;
 
