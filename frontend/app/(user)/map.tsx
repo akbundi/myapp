@@ -52,6 +52,9 @@ export default function MapScreen() {
   const [showBookingModal, setShowBookingModal] = useState(false);
   const [bookingHours, setBookingHours] = useState('2');
   const [booking, setBooking] = useState(false);
+  const [showSearchModal, setShowSearchModal] = useState(false);
+  const [searchAddress, setSearchAddress] = useState('');
+  const [searching, setSearching] = useState(false);
 
   useEffect(() => {
     requestLocationPermission();
